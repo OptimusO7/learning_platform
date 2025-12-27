@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Course Viewer</title>
+  <link rel="stylesheet" href="/public/css/style.css" />
+  <style>
+    body {
+      display: flex;
+      flex-direction: row;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: #0d0f1a;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: #111831;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+      box-shadow: 0 0 10px #00ffe0;
+      z-index: 1000;
+      box-sizing: border-box;
+    }
+
+    nav h1 {
+      color: #00ffe0;
+      font-size: 1.5rem;
+    }
+
+    nav div a {
+      margin-left: 1rem;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav div a:hover {
+      color: #00ffe0;
+    }
+
+    .sidebar {
+      width: 250px;
+      min-height: 100vh;
+      background: #111831;
+      padding: 1.5rem 1rem;
+      box-shadow: 0 0 15px rgba(0, 255, 224, 0.2);
+      color: #00ffe0;
+      position: fixed;
+      top: 60px;
+      left: 0;
+    }
+
+    .sidebar h3 {
+      font-size: 1.2rem;
+      border-bottom: 1px solid #00ffe033;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      margin: 0.8rem 0;
+    }
+
+    .sidebar ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .sidebar ul li a:hover {
+      color: #00ffe0;
+    }
+
+    .main-content {
+      margin-left: 250px;
+      margin-top: 60px;
+      flex: 1;
+      padding: 2rem;
+    }
+
+    .main-content h2 {
+      color: #00ffe0;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      aspect-ratio: 16 / 9;
+      margin: auto;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      box-shadow: 0 0 20px #00ffe077;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #333;
+      margin: 2rem auto;
+      border-radius: 6px;
+      overflow: hidden;
+      max-width: 800px;
+    }
+
+    .progress {
+      height: 100%;
+      background: #00ffe0;
+      width: 0%;
+      transition: width 0.2s linear;
+    }
+
+    .transcript {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem 1.5rem;
+      background: #1a1a2a;
+      border-radius: 10px;
+      color: #ccc;
+      line-height: 1.6;
+      box-shadow: 0 0 15px rgba(0, 255, 229, 0.1);
+    }
+
+    .transcript span {
+      cursor: pointer;
+      padding: 0 4px;
+      transition: background 0.2s;
+    }
+
+    .transcript span:hover {
+      background: #00ffe033;
+    }
+
+    .highlight {
+      background: #00ffe0;
+      color: #000;
+      border-radius: 4px;
+    }
+
+    .course-outline {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: #111831;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,255,224,0.2);
+      color: #eee;
+    }
+
+    .course-outline h2, .course-outline h3 {
+      color: #00ffe0;
+    }
+
+    .course-outline ul {
+      margin-bottom: 1.5rem;
+    }
+
+    .course-outline li {
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h3>Course Contents</h3>
+    <ul>
+      <!--<li><a href="#">Intro from Mentor</a></li>
+      <li><a href="#">Keys</a></li>
+      <li><a href="#">Gestures</a></li>
+      <li><a href="#">Summary</a></li>-->
+    </ul>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h1>NeoLearn</h1>
+    <div>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/public/login.html">Logout</a>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <h2>Intro to Cybersecurity</h2>
+
+    <div class="video-container">
+      <video id="courseVideo" controls>
+        <source src="/public/first.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <div class="progress-bar">
+      <div class="progress" id="videoProgress"></div>
+    </div>
+
+    <div class="transcript" id="transcript">
+      <!-- Transcript will be loaded here -->
+    </div>
+
+    <!-- COURSE OUTLINE SECTION -->
+    <div class="course-outline">
+      <h2>Cybersecurity Course Outline</h2>
+
+      <h3>Module 1: Understanding Cybersecurity</h3>
+      <ul>
+        <li>What is Cybersecurity?</li>
+        <li>History and Importance</li>
+        <li>Key Terminologies</li>
+        <li>Types of Cyber Attacks</li>
+        <li>Real-World Case Studies</li>
+      </ul>
+
+      <h3>Module 2: Cybersecurity Principles & Concepts</h3>
+      <ul>
+        <li>CIA Triad</li>
+        <li>Risk, Threat, and Vulnerability</li>
+        <li>Authentication vs. Authorization</li>
+        <li>Defense in Depth</li>
+        <li>Cyber Laws and Ethics</li>
+      </ul>
+
+      <h3>Module 3: System & Network Basics</h3>
+      <ul>
+        <li>OS Security Basics</li>
+        <li>File Permissions</li>
+        <li>IP Addressing & Ports</li>
+        <li>TCP/IP, DNS, and DHCP</li>
+        <li>Firewalls and Segmentation</li>
+      </ul>
+
+      <h3>Module 4: Tools of the Trade</h3>
+      <ul>
+        <li>Intro to Nmap, Wireshark, Burp Suite</li>
+        <li>Using TryHackMe / HackTheBox</li>
+        <li>Linux Commands for Security</li>
+        <li>Packet Sniffing Demo</li>
+        <li>Recon & Scanning Basics</li>
+      </ul>
+
+      <h3>Module 5: Social Engineering</h3>
+      <ul>
+        <li>Social Engineering Tactics</li>
+        <li>Phishing, Baiting, Pretexting</li>
+        <li>Red Team vs. Blue Team</li>
+        <li>Mitigation Techniques</li>
+        <li>Security Awareness</li>
+      </ul>
+
+      <h3>Module 6: Penetration Testing Basics</h3>
+      <ul>
+        <li>What is PenTesting?</li>
+        <li>PenTest Phases</li>
+        <li>Intro to Exploits & CVEs</li>
+        <li>Mini CTF Challenge</li>
+      </ul>
+
+      <h3>Module 7: Protecting Yourself</h3>
+      <ul>
+        <li>Password Best Practices</li>
+        <li>Multi-Factor Authentication</li>
+        <li>Secure Browsing</li>
+        <li>Antivirus and Firewall Tips</li>
+        <li>System Update Practices</li>
+      </ul>
+
+      <h3>Final Project & Certificate</h3>
+      <ul>
+        <li>Simulated Cyber Incident</li>
+        <li>PenTest Report Submission</li>
+        <li>Certificate of Completion</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const video = document.getElementById('courseVideo');
+    const progress = document.getElementById('videoProgress');
+    const transcriptContainer = document.getElementById('transcript');
+
+    const transcript = [
+      { start: 0, end: 2, word: "Welcome" },
+      { start: 2, end: 4, word: "to" },
+      { start: 4, end: 6, word: "the" },
+      { start: 6, end: 9, word: "Cybersecurity" },
+      { start: 9, end: 12, word: "course." },
+      { start: 12, end: 16, word: "Today," },
+      { start: 16, end: 21, word: "we'll" },
+      { start: 21, end: 25, word: "introduce" },
+      { start: 25, end: 30, word: "some" },
+      { start: 30, end: 35, word: "fundamentals." }
+    ];
+
+    transcript.forEach(entry => {
+      const span = document.createElement('span');
+      span.textContent = entry.word + " ";
+      span.dataset.start = entry.start;
+      span.dataset.end = entry.end;
+      transcriptContainer.appendChild(span);
+    });
+
+    video.addEventListener('timeupdate', () => {
+      const percent = (video.currentTime / video.duration) * 100;
+      progress.style.width = percent + "%";
+
+      const currentTime = video.currentTime;
+      const spans = transcriptContainer.querySelectorAll('span');
+      spans.forEach(span => {
+        const start = parseFloat(span.dataset.start);
+        const end = parseFloat(span.dataset.end);
+        span.classList.toggle('highlight', currentTime >= start && currentTime <= end);
+      });
+    });
+
+    transcriptContainer.addEventListener('click', e => {
+      if (e.target.tagName === 'SPAN') {
+        const time = parseFloat(e.target.dataset.start);
+        video.currentTime = time;
+        video.play();
+      }
+    });
+  </script>
+</body>
+</html>

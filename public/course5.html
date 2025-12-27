@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Course Viewer</title>
+
+  <!-- External stylesheet -->
+  <link rel="stylesheet" href="/public/css/style.css" />
+
+  <style>
+    body {
+      display: flex;
+      flex-direction: row;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: #0d0f1a;
+      font-family: 'Segoe UI', sans-serif;
+      color: #fff;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: #111831;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+      box-shadow: 0 0 10px #00ffe0;
+      z-index: 1000;
+    }
+
+    nav h1 {
+      color: #00ffe0;
+      font-size: 1.5rem;
+    }
+
+    nav div a {
+      margin-left: 1rem;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav div a:hover {
+      color: #00ffe0;
+    }
+
+    .sidebar {
+      width: 250px;
+      min-height: 100vh;
+      background: #111831;
+      padding: 1.5rem 1rem;
+      box-shadow: 0 0 15px rgba(0, 255, 224, 0.2);
+      color: #00ffe0;
+      position: fixed;
+      top: 60px;
+      left: 0;
+    }
+
+    .sidebar h3 {
+      font-size: 1.2rem;
+      border-bottom: 1px solid #00ffe033;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      margin: 0.8rem 0;
+    }
+
+    .sidebar ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .sidebar ul li a:hover {
+      color: #00ffe0;
+    }
+
+    .main-content {
+      margin-left: 250px;
+      margin-top: 60px;
+      flex: 1;
+      padding: 2rem;
+    }
+
+    .main-content h2 {
+      color: #00ffe0;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      aspect-ratio: 16 / 9;
+      margin: auto;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      box-shadow: 0 0 20px #00ffe077;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #333;
+      margin: 2rem auto;
+      border-radius: 6px;
+      overflow: hidden;
+      max-width: 800px;
+    }
+
+    .progress {
+      height: 100%;
+      background: #00ffe0;
+      width: 0%;
+      transition: width 0.2s linear;
+    }
+
+    .highlight {
+      background: #00ffe0;
+      color: #000;
+      border-radius: 4px;
+    }
+
+    section {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: #1a1a2a;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 255, 229, 0.1);
+      line-height: 1.6;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 800px;
+      margin: 4rem auto 2rem;
+    }
+
+    .prev-button,
+    .next-button {
+      background-color: #00ffe0;
+      border: none;
+      color: #000;
+      padding: 0.75rem 2rem;
+      font-weight: bold;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 0 10px #00ffe055;
+      transition: background 0.2s;
+    }
+
+    .prev-button:hover,
+    .next-button:hover {
+      background-color: #00e6cc;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Sidebar Navigation -->
+  <div class="sidebar">
+    <h3>Course Contents</h3>
+    <ul>
+      <li><a href="#intro">Intro from Mentor</a></li>
+      <li><a href="#what">What is Cybersecurity?</a></li>
+      <li><a href="#history">History and Importance</a></li>
+      <li><a href="#terminologies">Key Terminologies</a></li>
+      <li><a href="#types">Types of Cyber Attacks</a></li>
+      <li><a href="#cases">Real-World Case Studies</a></li>
+    </ul>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <nav>
+    <h1>NeoLearn</h1>
+    <div>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/public/login.html">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Main Learning Area -->
+  <div class="main-content">
+    <h2 id="intro">Intro from Mentor</h2>
+    <div class="video-container">
+      <!-- Video player can go here -->
+    </div>
+
+    <section id="types">
+      <h2>Types of Cyber Attacks</h2>
+      <p>Here are some of the most common types of cyber attacks explained in simple terms:</p>
+
+      <h3>1. Malware</h3>
+      <p>Malware is short for "malicious software." It includes viruses, worms, trojans, ransomware, and spyware. These programs are designed to damage or disable computers and systems. For example, a virus might delete your files, or ransomware might lock your files and demand money to unlock them.</p>
+
+      <h3>2. Phishing</h3>
+      <p>Phishing is when an attacker pretends to be someone trustworthy (like a bank or government agency) and tricks you into giving away personal information like passwords or credit card numbers—usually through fake emails or websites.</p>
+
+      <h3>3. Man-in-the-Middle (MitM) Attack</h3>
+      <p>In this attack, a hacker secretly intercepts communication between two parties. It’s like someone tapping into a phone call and listening without either person knowing.</p>
+
+      <h3>4. Denial-of-Service (DoS) and Distributed Denial-of-Service (DDoS)</h3>
+      <p>A DoS attack floods a system (like a website) with too much traffic, making it unusable. A DDoS uses many computers to do the same, often hijacked by malware.</p>
+
+      <h3>5. SQL Injection</h3>
+      <p>SQL Injection targets databases using malicious input. It can be used to access, modify, or delete data in a database if inputs aren't properly validated.</p>
+
+      <h3>6. Zero-Day Exploit</h3>
+      <p>This happens when hackers exploit a vulnerability in software before developers are aware of it or can fix it.</p>
+
+      <h3>7. Brute Force Attack</h3>
+      <p>Attackers try every possible password combination until they guess the correct one — often using automated tools.</p>
+
+      <h3>8. Credential Stuffing</h3>
+      <p>Using leaked username/password pairs from one site to try and log in to other sites, banking on reused credentials.</p>
+
+      <h3>9. Ransomware</h3>
+      <p>This malware locks or encrypts your files and demands a ransom to unlock them.</p>
+
+      <h3>10. Drive-By Download Attack</h3>
+      <p>Malicious code is downloaded just by visiting a compromised or malicious site — no clicks needed.</p>
+
+      <h3>11. Password Attack</h3>
+      <p>Any method used to steal or guess passwords, including brute force, phishing, and keylogging.</p>
+
+      <h3>12. Eavesdropping Attack</h3>
+      <p>Attackers intercept private communications or data transmissions, often on unencrypted networks.</p>
+
+      <h3>13. Insider Threat</h3>
+      <p>A current or former employee, contractor, or business partner who misuses access to harm an organization.</p>
+
+      <h3>14. DNS Spoofing</h3>
+      <p>Altering DNS records to redirect users to malicious websites that look like legitimate ones.</p>
+
+      <h3>15. Session Hijacking</h3>
+      <p>Stealing a user's session token to impersonate them and gain unauthorized access.</p>
+
+      <h3>16. Rootkit Attack</h3>
+      <p>Malware that hides itself in a system to maintain unauthorized access while avoiding detection.</p>
+
+      <h3>17. Logic Bomb</h3>
+      <p>Code that is triggered under specific conditions (like a date or action) to execute a malicious payload.</p>
+
+      <h3>18. Watering Hole Attack</h3>
+      <p>Attackers infect websites frequently visited by a target group, hoping to compromise users' devices.</p>
+
+      <h3>19. Social Engineering</h3>
+      <p>Tricking people into giving up confidential information through manipulation rather than technical means.</p>
+    </section>
+
+    <div class="nav-buttons">
+      <button class="prev-button" id="prevBtn">Previous</button>
+      <button class="next-button" id="nextBtn">Next</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      alert("Previous lesson");
+      window.location.href = "/public/course4.html";
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      alert("Next lesson");
+      window.location.href = "/public/course6.html";
+    });
+  </script>
+</body>
+</html>
